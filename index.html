@@ -87,7 +87,6 @@ h1 {
   font-size: 21px;
   color: #ffc6df;
   margin: 5px auto 25px;
-  animation: aparecer 2s ease both;
 }
 
 .corazon {
@@ -106,17 +105,6 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes crecer {
-  from {
-    opacity: 0;
-    transform: scale(.2);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -139,11 +127,13 @@ h1 {
     Sos la mujer más fuerte y hermosa que he conocido en mi vida ❤️
   </p>
 
+  <!-- FOTOGRAFÍA -->
   <div class="foto-pareja">
     <img src="foto.jpg" alt="Nuestro recuerdo juntos">
     <p>Un recuerdo hermoso de nosotros ❤️</p>
   </div>
 
+  <!-- FLORES 3D -->
   <div id="escena"></div>
 
   <p class="mensaje" id="mensaje" style="display:none">
@@ -153,7 +143,6 @@ h1 {
 </div>
 
 <script type="module">
-
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
@@ -190,8 +179,6 @@ function crearRamo() {
 
   contenedor.appendChild(renderer.domElement);
 
-  // ILUMINACIÓN
-
   scene.add(new THREE.AmbientLight(0xffffff, 2));
 
   const luz = new THREE.PointLight(0xffb4d5, 100);
@@ -204,8 +191,6 @@ function crearRamo() {
 
   const ramo = new THREE.Group();
   scene.add(ramo);
-
-  // POSICIONES Y COLORES
 
   const posiciones = [
     [-1.25, 1.1, 0],
@@ -227,7 +212,7 @@ function crearRamo() {
     0xf59aba
   ];
 
-  // FLORES 3D
+  // FLORES
 
   posiciones.forEach((pos, index) => {
 
@@ -267,7 +252,6 @@ function crearRamo() {
         );
 
         petalo.rotation.z = angulo;
-
         flor.add(petalo);
       }
     }
@@ -283,14 +267,12 @@ function crearRamo() {
     flor.add(centro);
 
     ramo.add(flor);
-
   });
 
   // TALLOS Y HOJAS
 
   const verde = new THREE.MeshStandardMaterial({
-    color: 0x27834a,
-    roughness: 0.8
+    color: 0x27834a
   });
 
   posiciones.forEach((pos, index) => {
@@ -331,10 +313,9 @@ function crearRamo() {
       hoja.rotation.z = lado * 0.5;
       ramo.add(hoja);
     }
-
   });
 
-  // ENVOLTURA ROSADA
+  // ENVOLTURA
 
   const papel = new THREE.Mesh(
     new THREE.CylinderGeometry(
@@ -342,8 +323,7 @@ function crearRamo() {
     ),
     new THREE.MeshStandardMaterial({
       color: 0xffc0d7,
-      side: THREE.DoubleSide,
-      roughness: 0.6
+      side: THREE.DoubleSide
     })
   );
 
@@ -377,11 +357,10 @@ function crearRamo() {
 
     lazo.scale.set(1.4, 0.6, 0.3);
     lazo.position.set(lado * 0.2, -1.75, 0.1);
-
     ramo.add(lazo);
   }
 
-  // APARICIÓN Y MOVIMIENTO
+  // ANIMACIÓN
 
   ramo.scale.setScalar(0.01);
 
@@ -393,9 +372,7 @@ function crearRamo() {
 
     tiempo += 0.015;
 
-    const escala = Math.min(1, tiempo * 0.8);
-
-    ramo.scale.setScalar(escala);
+    ramo.scale.setScalar(Math.min(1, tiempo * 0.8));
 
     ramo.rotation.y = Math.sin(tiempo) * 0.12;
     ramo.rotation.z = Math.sin(tiempo * 0.7) * 0.025;
@@ -406,38 +383,33 @@ function crearRamo() {
   animar();
 
   window.addEventListener("resize", () => {
-
     const ancho = contenedor.clientWidth;
     const alto = contenedor.clientHeight;
 
     camera.aspect = ancho / alto;
     camera.updateProjectionMatrix();
-
     renderer.setSize(ancho, alto);
   });
 }
 
-// MOSTRAR EL RAMO
+// APARECER EL RAMO
 
 setTimeout(() => {
 
-  const escena = document.getElementById("escena");
-
-  escena.style.display = "block";
-
+  document.getElementById("escena").style.display = "block";
   document.getElementById("mensaje").style.display = "block";
 
   try {
     crearRamo();
   } catch (error) {
-    escena.innerHTML =
-      '<p style="color:#ffc6df;padding:40px">🌹 Para vos, con mucho cariño ❤️</p>';
+    document.getElementById("escena").innerHTML =
+      '<p>🌹 Para vos, con mucho cariño ❤️</p>';
     console.error(error);
   }
 
 }, 5500);
 
-// CORAZONES FLOTANTES
+// CORAZONES
 
 function crearCorazon() {
 
