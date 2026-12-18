@@ -15,34 +15,33 @@
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle, #64264f, #260e2c, #100918);
+  overflow-x: hidden;
+  background: radial-gradient(circle, #70264f, #35112f, #100918);
   font-family: Arial, sans-serif;
   color: white;
   text-align: center;
-  overflow-x: hidden;
 }
 
 .contenedor {
-  position: relative;
-  z-index: 2;
-  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 30px 15px;
+  position: relative;
+  z-index: 2;
 }
 
 h1 {
   color: #ffb5d5;
-  font-size: 42px;
+  font-size: clamp(34px, 9vw, 48px);
   text-shadow: 0 0 20px #ff69a6;
   animation: aparecer 2s ease;
 }
 
 .subtitulo {
-  max-width: 370px;
+  max-width: 380px;
   margin-top: 18px;
   font-size: 20px;
   line-height: 1.5;
@@ -52,8 +51,7 @@ h1 {
 
 .foto-pareja {
   margin: 25px auto 10px;
-  opacity: 0;
-  animation: aparecer 2s ease 2s forwards;
+  animation: aparecer 2s ease 2s both;
 }
 
 .foto-pareja img {
@@ -74,10 +72,9 @@ h1 {
 #escena {
   width: 100%;
   max-width: 500px;
-  height: 330px;
+  height: 340px;
   display: none;
   margin-top: 10px;
-  animation: crecer 2s ease forwards;
 }
 
 #escena canvas {
@@ -89,9 +86,8 @@ h1 {
 .mensaje {
   font-size: 21px;
   color: #ffc6df;
-  margin-top: 5px;
-  margin-bottom: 20px;
-  animation: aparecer 2s ease 1s both;
+  margin: 5px auto 25px;
+  animation: aparecer 2s ease both;
 }
 
 .corazon {
@@ -143,16 +139,11 @@ h1 {
     Sos la mujer más fuerte y hermosa que he conocido en mi vida ❤️
   </p>
 
-  <!-- FOTO DE USTEDES DOS -->
   <div class="foto-pareja">
-    <img
-      src="IMG-20261205-WA0142.jpg"
-      alt="Nuestro recuerdo juntos">
-
+    <img src="foto.jpg" alt="Nuestro recuerdo juntos">
     <p>Un recuerdo hermoso de nosotros ❤️</p>
   </div>
 
-  <!-- RAMO DE FLORES 3D -->
   <div id="escena"></div>
 
   <p class="mensaje" id="mensaje" style="display:none">
@@ -165,15 +156,6 @@ h1 {
 
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-// Mostrar ramo después de la foto
-
-setTimeout(() => {
-  document.getElementById("escena").style.display = "block";
-  document.getElementById("mensaje").style.display = "block";
-  crearRamo();
-}, 5500);
-
 
 function crearRamo() {
 
@@ -223,17 +205,7 @@ function crearRamo() {
   const ramo = new THREE.Group();
   scene.add(ramo);
 
-  // COLORES DE LAS FLORES
-
-  const colores = [
-    0xff245f,
-    0xff75a5,
-    0xffc0d5,
-    0xd92b67,
-    0xffe0e9,
-    0xff508c,
-    0xf59aba
-  ];
+  // POSICIONES Y COLORES
 
   const posiciones = [
     [-1.25, 1.1, 0],
@@ -245,7 +217,17 @@ function crearRamo() {
     [0.65, 0.95, 0]
   ];
 
-  // CREACIÓN DE LAS FLORES 3D
+  const colores = [
+    0xff245f,
+    0xff75a5,
+    0xffc0d5,
+    0xd92b67,
+    0xffe0e9,
+    0xff508c,
+    0xf59aba
+  ];
+
+  // FLORES 3D
 
   posiciones.forEach((pos, index) => {
 
@@ -290,8 +272,6 @@ function crearRamo() {
       }
     }
 
-    // CENTRO DORADO
-
     const centro = new THREE.Mesh(
       new THREE.SphereGeometry(0.12, 20, 20),
       new THREE.MeshStandardMaterial({
@@ -329,7 +309,6 @@ function crearRamo() {
     );
 
     tallo.rotation.z = pos[0] * -0.12;
-
     ramo.add(tallo);
 
     for (let lado of [-1, 1]) {
@@ -350,13 +329,12 @@ function crearRamo() {
       );
 
       hoja.rotation.z = lado * 0.5;
-
       ramo.add(hoja);
     }
 
   });
 
-  // PAPEL DEL RAMO
+  // ENVOLTURA ROSADA
 
   const papel = new THREE.Mesh(
     new THREE.CylinderGeometry(
@@ -398,15 +376,12 @@ function crearRamo() {
     );
 
     lazo.scale.set(1.4, 0.6, 0.3);
-
-    lazo.position.set(
-      lado * 0.2, -1.75, 0.1
-    );
+    lazo.position.set(lado * 0.2, -1.75, 0.1);
 
     ramo.add(lazo);
   }
 
-  // ANIMACIÓN DEL RAMO
+  // APARICIÓN Y MOVIMIENTO
 
   ramo.scale.setScalar(0.01);
 
@@ -430,8 +405,6 @@ function crearRamo() {
 
   animar();
 
-  // ADAPTAR A LA PANTALLA
-
   window.addEventListener("resize", () => {
 
     const ancho = contenedor.clientWidth;
@@ -441,11 +414,28 @@ function crearRamo() {
     camera.updateProjectionMatrix();
 
     renderer.setSize(ancho, alto);
-
   });
-
 }
 
+// MOSTRAR EL RAMO
+
+setTimeout(() => {
+
+  const escena = document.getElementById("escena");
+
+  escena.style.display = "block";
+
+  document.getElementById("mensaje").style.display = "block";
+
+  try {
+    crearRamo();
+  } catch (error) {
+    escena.innerHTML =
+      '<p style="color:#ffc6df;padding:40px">🌹 Para vos, con mucho cariño ❤️</p>';
+    console.error(error);
+  }
+
+}, 5500);
 
 // CORAZONES FLOTANTES
 
@@ -456,8 +446,7 @@ function crearCorazon() {
   corazon.className = "corazon";
   corazon.innerHTML = "❤️";
 
-  corazon.style.left =
-    Math.random() * 100 + "vw";
+  corazon.style.left = Math.random() * 100 + "vw";
 
   corazon.style.fontSize =
     (15 + Math.random() * 25) + "px";
