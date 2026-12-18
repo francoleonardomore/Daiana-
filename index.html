@@ -28,7 +28,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 50px 15px 40px;
+  padding: 50px 15px 60px;
   position: relative;
   z-index: 2;
 }
@@ -179,6 +179,92 @@ h1 {
   font-size: 21px;
   color: #ffc6df;
   margin: 5px auto 25px;
+}
+
+/* BOTÓN DEL RECUERDO */
+
+.btn-recuerdo {
+  margin: 10px auto 0;
+  padding: 15px 26px;
+  max-width: 340px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff4f8f, #d72e70);
+  border: 2px solid #ffd1e4;
+  border-radius: 40px;
+  box-shadow: 0 0 20px #ff69a6;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: latido 2s ease-in-out infinite;
+}
+
+.btn-recuerdo:active {
+  transform: scale(0.96);
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px #ff69a6; }
+  50% { transform: scale(1.05); box-shadow: 0 0 32px #ff69a6; }
+}
+
+/* VENTANA DEL RECUERDO */
+
+.modal-recuerdo {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+  background: rgba(10, 4, 14, 0.95);
+  overflow-y: auto;
+}
+
+.modal-recuerdo.abierto {
+  display: flex;
+  animation: aparecerSuave 0.4s ease;
+}
+
+.modal-recuerdo h2 {
+  color: #ffb5d5;
+  font-size: clamp(22px, 6vw, 28px);
+  text-shadow: 0 0 16px #ff69a6;
+  margin-bottom: 18px;
+}
+
+.modal-recuerdo img {
+  max-width: 92vw;
+  max-height: 58vh;
+  border: 4px solid #ffd1e4;
+  border-radius: 16px;
+  box-shadow: 0 0 30px #ff69a6;
+  object-fit: contain;
+}
+
+.modal-recuerdo p {
+  max-width: 380px;
+  margin-top: 20px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #fff0f7;
+}
+
+.modal-recuerdo .cerrar-recuerdo {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  color: white;
+  background: rgba(255, 181, 213, 0.18);
+  border: 2px solid #ffd1e4;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* CORAZONES */
@@ -415,6 +501,21 @@ h1 {
     🌹 Para vos, porque te merecés lo más lindo. ❤️
   </p>
 
+  <!-- BOTÓN DEL RECUERDO MÁS FELIZ -->
+
+  <button class="btn-recuerdo oculto" id="btnRecuerdo" style="display:none">
+    🏆 El recuerdo más feliz mutuo
+  </button>
+
+</div>
+
+<!-- VENTANA DEL RECUERDO -->
+
+<div class="modal-recuerdo" id="modalRecuerdo">
+  <button class="cerrar-recuerdo" id="cerrarRecuerdo" aria-label="Cerrar">✕</button>
+  <h2>El recuerdo más feliz mutuo 🏆</h2>
+  <img src="mundial.jpg" alt="Campeones del mundo">
+  <p>Sufrimos pero vimos campeón del mundo a nuestro país 🇦🇷❤️</p>
 </div>
 
 <!-- VISOR DE FOTOS -->
@@ -575,14 +676,6 @@ visor.addEventListener("click", (e) => {
   if (e.target === visor) cerrarVisor();
 });
 
-// Teclado (computadora)
-document.addEventListener("keydown", (e) => {
-  if (!visor.classList.contains("abierto")) return;
-  if (e.key === "Escape") cerrarVisor();
-  if (e.key === "ArrowLeft") mostrarFoto(indiceActual - 1);
-  if (e.key === "ArrowRight") mostrarFoto(indiceActual + 1);
-});
-
 // Deslizar con el dedo (celular)
 let inicioX = 0;
 
@@ -596,6 +689,42 @@ visor.addEventListener("touchend", (e) => {
     mostrarFoto(indiceActual + (diferencia < 0 ? 1 : -1));
   }
 }, { passive: true });
+
+/* =====================================================
+   VENTANA DEL RECUERDO MÁS FELIZ
+   ===================================================== */
+
+const modalRecuerdo = document.getElementById("modalRecuerdo");
+
+function abrirRecuerdo() {
+  modalRecuerdo.classList.add("abierto");
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarRecuerdo() {
+  modalRecuerdo.classList.remove("abierto");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("btnRecuerdo").addEventListener("click", abrirRecuerdo);
+document.getElementById("cerrarRecuerdo").addEventListener("click", cerrarRecuerdo);
+
+modalRecuerdo.addEventListener("click", (e) => {
+  if (e.target === modalRecuerdo) cerrarRecuerdo();
+});
+
+// Teclado (computadora)
+document.addEventListener("keydown", (e) => {
+
+  if (e.key === "Escape") {
+    if (modalRecuerdo.classList.contains("abierto")) cerrarRecuerdo();
+    else if (visor.classList.contains("abierto")) cerrarVisor();
+  }
+
+  if (!visor.classList.contains("abierto")) return;
+  if (e.key === "ArrowLeft") mostrarFoto(indiceActual - 1);
+  if (e.key === "ArrowRight") mostrarFoto(indiceActual + 1);
+});
 
 /* =====================================================
    PÉTALOS CAYENDO
@@ -934,6 +1063,12 @@ async function secuencia() {
       block: "center"
     });
   }, 400);
+
+  // 6. Aparece el botón del recuerdo más feliz
+  await esperar(3500);
+  document.getElementById("btnRecuerdo").style.display = "block";
+  await esperar(50);
+  mostrar("btnRecuerdo");
 }
 
 secuencia();
