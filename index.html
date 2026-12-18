@@ -49,51 +49,44 @@ h1 {
   animation: aparecer 2s ease 1s both;
 }
 
-.foto-pareja {
-  margin: 25px auto 10px;
-  animation: aparecer 2s ease 2s both;
-  width: 100%;
-  max-width: 300px;
-}
-
-.foto-pareja img {
-  width: min(75vw, 270px);
-  height: 340px;
-  object-fit: cover;
-  border: 5px solid #ffd1e4;
-  border-radius: 20px;
-  box-shadow: 0 0 25px #ff69a6;
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.foto-pareja p {
-  color: #ffc6df;
-  margin-top: 12px;
-  font-size: 17px;
-}
-
-/* GALERÍA DE FOTOS */
+/* CUADRÍCULA DE FOTOGRAFÍAS */
 
 .galeria {
   width: 100%;
-  max-width: 300px;
-  margin: 12px auto;
+  max-width: 480px;
+  margin: 28px auto 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  animation: aparecer 2s ease 2s both;
 }
 
-.galeria img {
-  opacity: 1;
+.foto-item {
+  width: 100%;
+  overflow: hidden;
+  border: 4px solid #ffd1e4;
+  border-radius: 17px;
+  background: #55213f;
+  box-shadow: 0 0 18px #ff69a6;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.3s ease;
 }
 
-.galeria img.cambiando {
-  opacity: 0;
-  transform: scale(0.96);
+.foto-item:hover {
+  transform: scale(1.04);
 }
 
-.contador-fotos {
+.foto-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.texto-fotos {
   color: #ffc6df;
-  font-size: 14px;
-  margin-top: 10px;
-  letter-spacing: 2px;
+  font-size: 17px;
+  margin: 15px auto 5px;
 }
 
 .mensaje-amistad {
@@ -105,6 +98,8 @@ h1 {
   line-height: 1.7;
   animation: aparecer 2s ease 2.5s both;
 }
+
+/* FLORES 3D */
 
 #escena {
   width: 100%;
@@ -125,6 +120,8 @@ h1 {
   color: #ffc6df;
   margin: 5px auto 25px;
 }
+
+/* CORAZONES */
 
 .corazon {
   position: fixed;
@@ -151,6 +148,32 @@ h1 {
     opacity: 0;
   }
 }
+
+/* COMPUTADORAS */
+
+@media (min-width: 700px) {
+  .galeria {
+    max-width: 650px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .foto-item {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 350px) {
+  .galeria {
+    gap: 7px;
+  }
+
+  .foto-item {
+    border-width: 3px;
+  }
+}
 </style>
 </head>
 
@@ -164,24 +187,39 @@ h1 {
     Sos la mujer más fuerte y hermosa que he conocido en mi vida ❤️
   </p>
 
-  <!-- FOTOGRAFÍAS -->
+  <!-- GALERÍA DE FOTOS EN CUADRÍCULA -->
 
-  <div class="foto-pareja">
+  <div class="galeria">
 
-    <div class="galeria">
-      <img
-        id="fotoCarrusel"
-        src="foto.jpg"
-        alt="Nuestros recuerdos juntos">
-
-      <div class="contador-fotos" id="contador">
-        1 / 6 ❤️
-      </div>
+    <div class="foto-item">
+      <img src="foto.jpg" alt="Nuestro recuerdo juntos 1">
     </div>
 
-    <p>Un recuerdo hermoso de nosotros ❤️</p>
+    <div class="foto-item">
+      <img src="Daiana1.jpg" alt="Nuestro recuerdo juntos 2">
+    </div>
+
+    <div class="foto-item">
+      <img src="Daiana2.jpg" alt="Nuestro recuerdo juntos 3">
+    </div>
+
+    <div class="foto-item">
+      <img src="Daiana3.jpg" alt="Nuestro recuerdo juntos 4">
+    </div>
+
+    <div class="foto-item">
+      <img src="Daiana4.jpg" alt="Nuestro recuerdo juntos 5">
+    </div>
+
+    <div class="foto-item">
+      <img src="Daiana5.jpg" alt="Nuestro recuerdo juntos 6">
+    </div>
 
   </div>
+
+  <p class="texto-fotos">
+    Seis recuerdos, miles de momentos y una amistad única ❤️
+  </p>
 
   <!-- MENSAJE DE AMISTAD -->
 
@@ -191,7 +229,7 @@ h1 {
     constante, firme y loca (obvio, a su punto). ❤️
   </p>
 
-  <!-- FLORES 3D -->
+  <!-- RAMO DE FLORES 3D -->
 
   <div id="escena"></div>
 
@@ -202,6 +240,7 @@ h1 {
 </div>
 
 <script type="module">
+
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
@@ -237,6 +276,8 @@ function crearRamo() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   contenedor.appendChild(renderer.domElement);
+
+  // ILUMINACIÓN
 
   scene.add(new THREE.AmbientLight(0xffffff, 2));
 
@@ -374,7 +415,7 @@ function crearRamo() {
     }
   });
 
-  // ENVOLTURA
+  // ENVOLTURA ROSADA
 
   const papel = new THREE.Mesh(
     new THREE.CylinderGeometry(
@@ -419,7 +460,7 @@ function crearRamo() {
     ramo.add(lazo);
   }
 
-  // ANIMACIÓN
+  // ANIMACIÓN DEL RAMO
 
   ramo.scale.setScalar(0.01);
 
@@ -442,11 +483,13 @@ function crearRamo() {
   animar();
 
   window.addEventListener("resize", () => {
+
     const ancho = contenedor.clientWidth;
     const alto = contenedor.clientHeight;
 
     camera.aspect = ancho / alto;
     camera.updateProjectionMatrix();
+
     renderer.setSize(ancho, alto);
   });
 }
@@ -468,51 +511,7 @@ setTimeout(() => {
 
 }, 5500);
 
-// GALERÍA AUTOMÁTICA DE FOTOGRAFÍAS
-
-const fotos = [
-  "foto.jpg",
-  "Daiana1.jpg",
-  "Daiana2.jpg",
-  "Daiana3.jpg",
-  "Daiana4.jpg",
-  "Daiana5.jpg"
-];
-
-let fotoActual = 0;
-
-const imagen = document.getElementById("fotoCarrusel");
-const contador = document.getElementById("contador");
-
-// Precargar fotografías
-
-fotos.forEach(nombre => {
-  const precarga = new Image();
-  precarga.src = nombre;
-});
-
-// Cambiar una fotografía cada 4 segundos
-
-setInterval(() => {
-
-  imagen.classList.add("cambiando");
-
-  setTimeout(() => {
-
-    fotoActual = (fotoActual + 1) % fotos.length;
-
-    imagen.src = fotos[fotoActual];
-
-    contador.textContent =
-      (fotoActual + 1) + " / " + fotos.length + " ❤️";
-
-    imagen.classList.remove("cambiando");
-
-  }, 800);
-
-}, 4000);
-
-// CORAZONES
+// CORAZONES FLOTANTES
 
 function crearCorazon() {
 
