@@ -52,21 +52,58 @@ h1 {
 .foto-pareja {
   margin: 25px auto 10px;
   animation: aparecer 2s ease 2s both;
+  width: 100%;
+  max-width: 300px;
 }
 
 .foto-pareja img {
   width: min(75vw, 270px);
-  max-height: 340px;
+  height: 340px;
   object-fit: cover;
   border: 5px solid #ffd1e4;
   border-radius: 20px;
   box-shadow: 0 0 25px #ff69a6;
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .foto-pareja p {
   color: #ffc6df;
   margin-top: 12px;
   font-size: 17px;
+}
+
+/* GALERÍA DE FOTOS */
+
+.galeria {
+  width: 100%;
+  max-width: 300px;
+  margin: 12px auto;
+}
+
+.galeria img {
+  opacity: 1;
+}
+
+.galeria img.cambiando {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.contador-fotos {
+  color: #ffc6df;
+  font-size: 14px;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+.mensaje-amistad {
+  max-width: 390px;
+  margin: 22px auto 10px;
+  padding: 0 8px;
+  color: #ffe1ef;
+  font-size: 19px;
+  line-height: 1.7;
+  animation: aparecer 2s ease 2.5s both;
 }
 
 #escena {
@@ -127,13 +164,35 @@ h1 {
     Sos la mujer más fuerte y hermosa que he conocido en mi vida ❤️
   </p>
 
-  <!-- FOTOGRAFÍA -->
+  <!-- FOTOGRAFÍAS -->
+
   <div class="foto-pareja">
-    <img src="foto.jpg" alt="Nuestro recuerdo juntos">
+
+    <div class="galeria">
+      <img
+        id="fotoCarrusel"
+        src="foto.jpg"
+        alt="Nuestros recuerdos juntos">
+
+      <div class="contador-fotos" id="contador">
+        1 / 6 ❤️
+      </div>
+    </div>
+
     <p>Un recuerdo hermoso de nosotros ❤️</p>
+
   </div>
 
+  <!-- MENSAJE DE AMISTAD -->
+
+  <p class="mensaje-amistad">
+    Después de más de una década de amistad, sos esa mujer
+    o esa amiga que todo hombre necesita, alguien fuerte,
+    constante, firme y loca (obvio, a su punto). ❤️
+  </p>
+
   <!-- FLORES 3D -->
+
   <div id="escena"></div>
 
   <p class="mensaje" id="mensaje" style="display:none">
@@ -408,6 +467,50 @@ setTimeout(() => {
   }
 
 }, 5500);
+
+// GALERÍA AUTOMÁTICA DE FOTOGRAFÍAS
+
+const fotos = [
+  "foto.jpg",
+  "Daiana1.jpg",
+  "Daiana2.jpg",
+  "Daiana3.jpg",
+  "Daiana4.jpg",
+  "Daiana5.jpg"
+];
+
+let fotoActual = 0;
+
+const imagen = document.getElementById("fotoCarrusel");
+const contador = document.getElementById("contador");
+
+// Precargar fotografías
+
+fotos.forEach(nombre => {
+  const precarga = new Image();
+  precarga.src = nombre;
+});
+
+// Cambiar una fotografía cada 4 segundos
+
+setInterval(() => {
+
+  imagen.classList.add("cambiando");
+
+  setTimeout(() => {
+
+    fotoActual = (fotoActual + 1) % fotos.length;
+
+    imagen.src = fotos[fotoActual];
+
+    contador.textContent =
+      (fotoActual + 1) + " / " + fotos.length + " ❤️";
+
+    imagen.classList.remove("cambiando");
+
+  }, 800);
+
+}, 4000);
 
 // CORAZONES
 
